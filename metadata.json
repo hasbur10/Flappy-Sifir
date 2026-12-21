@@ -1,0 +1,8 @@
+{
+  "name": "Flappy Sifir - Kuiz Interaktif Matematik Tahap 1",
+  "description": "Permainan kuiz matematik interaktif Flappy Sifir untuk murid sekolah rendah menguasai sifir 1 hingga 12 secara santai dan menyeronokkan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

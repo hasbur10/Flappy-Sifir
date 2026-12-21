@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "LeaderboardScore": {
+      "title": "LeaderboardScore",
+      "description": "Public leaderboard score entry across all student devices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "playerName": { "type": "string" },
+        "sifirChoice": { "type": "string" },
+        "correctAnswers": { "type": "number" },
+        "maxStreak": { "type": "number" },
+        "timestamp": { "type": "number" },
+        "dateFormatted": { "type": "string" },
+        "skinId": { "type": "string" },
+        "difficulty": { "type": "string" }
+      },
+      "required": ["id", "playerName", "sifirChoice", "correctAnswers", "maxStreak", "timestamp", "dateFormatted"]
+    },
+    "StudentSession": {
+      "title": "StudentSession",
+      "description": "Student diagnostic session record for teacher assessment across devices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "playerName": { "type": "string" },
+        "sifirChoice": { "type": "string" },
+        "score": { "type": "number" },
+        "totalAnswered": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "maxStreak": { "type": "number" },
+        "difficulty": { "type": "string" },
+        "tpLevel": { "type": "string" },
+        "tpDescription": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "dateFormatted": { "type": "string" }
+      },
+      "required": ["id", "playerName", "sifirChoice", "score", "totalAnswered", "accuracy", "maxStreak", "tpLevel", "timestamp", "dateFormatted"]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{scoreId}": {
+      "schema": "LeaderboardScore",
+      "description": "Global leaderboard scores accessible by all players on any device"
+    },
+    "/student_sessions/{sessionId}": {
+      "schema": "StudentSession",
+      "description": "Class session assessment records accessible across teacher and student devices"
+    }
+  }
+}

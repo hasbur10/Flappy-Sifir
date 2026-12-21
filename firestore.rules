@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Leaderboard entries (Public read, public create with validation)
+    match /leaderboard/{scoreId} {
+      allow read: if true;
+      allow create: if isValidId(scoreId)
+                    && request.resource.data.keys().hasAll(['id', 'playerName', 'sifirChoice', 'correctAnswers', 'maxStreak', 'timestamp', 'dateFormatted'])
+                    && request.resource.data.playerName is string
+                    && request.resource.data.playerName.size() > 0
+                    && request.resource.data.playerName.size() <= 60
+                    && request.resource.data.sifirChoice is string
+                    && request.resource.data.sifirChoice.size() <= 50
+                    && request.resource.data.correctAnswers is number
+                    && request.resource.data.correctAnswers >= 0
+                    && request.resource.data.maxStreak is number
+                    && request.resource.data.maxStreak >= 0
+                    && request.resource.data.timestamp is number;
+      allow update: if false;
+      allow delete: if true;
+    }
+
+    // Student sessions for teacher assessments
+    match /student_sessions/{sessionId} {
+      allow read: if true;
+      allow create: if isValidId(sessionId)
+                    && request.resource.data.keys().hasAll(['id', 'playerName', 'sifirChoice', 'score', 'totalAnswered', 'accuracy', 'maxStreak', 'tpLevel', 'timestamp', 'dateFormatted'])
+                    && request.resource.data.playerName is string
+                    && request.resource.data.playerName.size() > 0
+                    && request.resource.data.playerName.size() <= 60
+                    && request.resource.data.score is number
+                    && request.resource.data.totalAnswered is number
+                    && request.resource.data.timestamp is number;
+      allow update: if false;
+      allow delete: if true;
+    }
+  }
+}

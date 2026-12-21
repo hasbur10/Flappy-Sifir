@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="60%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#BAE6FD" />
+    </linearGradient>
+    <linearGradient id="birdGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#EAB308" />
+    </linearGradient>
+    <linearGradient id="beakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Background with rounded corners -->
+  <rect width="512" height="512" rx="112" fill="url(#skyGrad)" />
+  
+  <!-- Clouds -->
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="100" cy="130" r="45" />
+    <circle cx="145" cy="110" r="55" />
+    <circle cx="195" cy="130" r="45" />
+    
+    <circle cx="360" cy="380" r="50" />
+    <circle cx="410" cy="360" r="60" />
+    <circle cx="460" cy="380" r="50" />
+  </g>
+
+  <!-- Math Symbols Flying Around -->
+  <g fill="#FFFFFF" opacity="0.9" filter="url(#shadow)">
+    <!-- Multiplication Sign -->
+    <g transform="translate(110, 320) rotate(-15)">
+      <rect x="-10" y="-35" width="20" height="70" rx="10" fill="#F43F5E" />
+      <rect x="-35" y="-10" width="70" height="20" rx="10" fill="#F43F5E" />
+    </g>
+    <!-- Plus Sign -->
+    <g transform="translate(410, 160) rotate(15)">
+      <circle cx="0" cy="0" r="32" fill="#8B5CF6" />
+      <text x="0" y="14" font-family="'Fredoka', sans-serif" font-weight="900" font-size="44" fill="#FFFFFF" text-anchor="middle">×</text>
+    </g>
+    <!-- Number 5 star bubble -->
+    <g transform="translate(370, 260)">
+      <polygon points="0,-25 7,-8 24,-8 11,3 16,20 0,10 -16,20 -11,3 -24,-8 -7,-8" fill="#FACC15" />
+    </g>
+  </g>
+
+  <!-- Flappy Sifir Bird Mascot -->
+  <g filter="url(#shadow)" transform="translate(240, 250)">
+    <!-- Bird Body -->
+    <ellipse cx="0" cy="0" rx="105" ry="92" fill="url(#birdGrad)" />
+    
+    <!-- Belly (Lighter Yellow) -->
+    <ellipse cx="-20" cy="25" rx="70" ry="55" fill="#FEF9C3" opacity="0.95" />
+    
+    <!-- Tail Feathers -->
+    <path d="M -100 -10 C -140 -25 -135 15 -100 20 Z" fill="#EAB308" />
+
+    <!-- Big Cute Eye White -->
+    <ellipse cx="45" cy="-25" rx="36" ry="42" fill="#FFFFFF" />
+    <!-- Pupil -->
+    <ellipse cx="55" cy="-25" rx="20" ry="24" fill="#0F172A" />
+    <!-- Eye Sparkles -->
+    <circle cx="62" cy="-33" r="8" fill="#FFFFFF" />
+    <circle cx="50" cy="-15" r="4" fill="#FFFFFF" />
+
+    <!-- Cheerful Cheek Blush -->
+    <ellipse cx="25" cy="22" rx="18" ry="12" fill="#F472B6" opacity="0.75" />
+
+    <!-- Big Cute Orange Beak -->
+    <path d="M 85 -10 Q 140 0 88 28 Z" fill="url(#beakGrad)" />
+
+    <!-- Flapping Wing -->
+    <ellipse cx="-25" cy="5" rx="55" ry="32" fill="url(#wingGrad)" transform="rotate(-18 -25 5)" stroke="#CA8A04" stroke-width="4" />
+  </g>
+
+  <!-- Sifir Banner / Text at Bottom -->
+  <g transform="translate(256, 448)">
+    <rect x="-140" y="-30" width="280" height="54" rx="27" fill="#0F172A" opacity="0.85" />
+    <text x="0" y="8" font-family="'Fredoka', sans-serif" font-weight="900" font-size="28" fill="#FDE047" text-anchor="middle" letter-spacing="2">FLAPPY SIFIR</text>
+  </g>
+</svg>

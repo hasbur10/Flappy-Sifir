@@ -1,11 +1,35 @@
-<div align="center">
+# Flappy Sifir - Kuiz Interaktif Matematik
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Permainan kuiz matematik interaktif untuk membantu murid sekolah rendah menguasai sifir 1 hingga 12 secara menyeronokkan, lengkap dengan sokongan PWA, papan skor global, dan Portal Guru (PBD).
 
-  <h1>Built with AI Studio</h2>
+## Pembangunan Tempatan (Local Development)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Bina untuk Produksi (Build)
 
-</div>
+```bash
+npm run build
+npm run preview
+```
+
+## Muat Naik ke GitHub & Deploy ke Vercel
+
+1. Simpan (*push*) projek ini ke repositori GitHub anda.
+2. Log masuk ke [Vercel](https://vercel.com), pilih **Add New Project**, dan import repositori GitHub ini.
+3. Vercel akan mengesan konfigurasi **Vite** secara automatik melalui `vercel.json` (`npm run build`, folder output `dist`).
+4. Klik **Deploy**.
+
+### Tetapan Environment Variables (Pilihan)
+Aplikasi ini sedia berfungsi terus menggunakan `firebase-applet-config.json`. Jika anda ingin menggunakan projek Firebase lain di Vercel, tetapkan pemboleh ubah berikut (rujuk `.env.example`):
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+- `VITE_FIREBASE_DATABASE_ID`
